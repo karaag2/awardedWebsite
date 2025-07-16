@@ -23,7 +23,12 @@
     --color-yellow-300: #EDFF66;
   }
 
-
+  .shape {
+    width: 300px;
+    height: 300px;
+    background: #4c6ef5;
+    clip-path: path("M40,0 A40,40 0 0 0 0,40 L0,300 L300,300 L300,0 Z");
+  }
   
   body {
     width: 100dvw;
@@ -203,6 +208,9 @@
     width: var(--uib-size);
     animation: spin78236 calc(var(--uib-speed) * 2.5) infinite linear;
   }
+
+
+
   
   .three-body__dot {
     position: absolute;
@@ -294,5 +302,14 @@
       transform: translateY(66%) scale(0.65);
       opacity: 0.8;
     }
+    
   }
   
+  /* #masker{
+    position: fixed;
+    overflow: hidden;
+    height: 100dvh;
+    z-index: 100;
+    width: 100vw;
+    background-color: #f5f3ff ;
+  } */

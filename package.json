@@ -10,10 +10,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@gsap/react": "^2.1.2",
+    "@gsap/react": "2.1.1",
     "@tailwindcss/vite": "^4.1.10",
     "autoprefixer": "^10.4.21",
-    "gsap": "link:../../AppData/Local/pnpm/global/5/node_modules/gsap",
+    "gsap": "^3.12.5",
     "postcss": "^8.5.6",
     "react": "link:..\\..\\AppData\\Local\\pnpm\\global\\5\\node_modules\\gsap\\react",
     "react-dom": "^19.1.0",
