@@ -1,0 +1,4 @@
+overrides:
+  react-icons: link:../../AppData/Local/pnpm/global/5/node_modules/react-icons
+  react: link:../../AppData/Local/pnpm/global/5/node_modules/gsap/react
+  gsap: link:../../AppData/Local/pnpm/global/5/node_modules/gsap
