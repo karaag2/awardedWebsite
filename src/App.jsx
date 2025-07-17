@@ -5,19 +5,15 @@ const App = () => {
 
   function passassion(isLoading) {
   if(isLoading){
-    document.getElementById("root").style.display = "none";
+    document.getElementById("root").setAttribute("hidden",true)
     document.getElementById("masker").removeAttribute("hidden");
-    document.getElementById("masker").style.visibility = "visible";
   }
   }
   function stopLoader() {
     const root = document.getElementById("root");
     const masker = document.getElementById("masker");
-  
-    // Réaffiche l'app
-    root.style.display = "block"; // ou "flex" selon ta mise en page
-  
-    // Cache le masque de chargement
+    root.removeAttribute("hidden")
+ 
     masker.style.display = "none";
     masker.setAttribute("hidden", true);
   }
@@ -25,7 +21,9 @@ const App = () => {
   return (
   <main className='relative min-h-screen border-hsla'>
     <HeroTop loader={passassion} loaderrempver={stopLoader}/>
-    <Text/>
+    <section className='z-0 min-h-screen bg-blue-600'>
+
+    </section>
   </main>
 
   )
