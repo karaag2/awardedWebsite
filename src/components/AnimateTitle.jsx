@@ -1,11 +1,13 @@
-import React from "react";
-import gsap from "gsap";
+import { gsap } from "gsap";
 import { useEffect, useRef } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import clsx from "clsx";
+
 gsap.registerPlugin(ScrollTrigger);
 
 const AnimateTitle = ({ title, containerClass }) => {
 	const containerRef = useRef(null);
+
 	useEffect(() => {
 		const ctx = gsap.context(() => {
 			const titleAnimation = gsap.timeline({
@@ -16,11 +18,12 @@ const AnimateTitle = ({ title, containerClass }) => {
 					toggleActions: "play none none reverse",
 				},
 			});
+
 			titleAnimation.to(
 				".animated-word",
 				{
 					opacity: 1,
-					transform: "translate3d(0,0,0) rotateY(0deg) rotateX(0deg)",
+					transform: "translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg)",
 					ease: "power2.inOut",
 					stagger: 0.02,
 				},
@@ -28,16 +31,15 @@ const AnimateTitle = ({ title, containerClass }) => {
 			);
 		}, containerRef);
 
-		return () => {
-			ctx.revert(); // Cleanup on unmount
-		};
+		return () => ctx.revert(); // Clean up on unmount
 	}, []);
+
 	return (
-		<div className={`animated-title ${containerClass}`} ref={containerRef}>
+		<div ref={containerRef} className={clsx("animated-title", containerClass)}>
 			{title.split("<br />").map((line, index) => (
 				<div
 					key={index}
-					className="flex-center gap-2 md:gap-3 px-10 max-w-full fex-wrap"
+					className="flex-wrap flex-center gap-2 md:gap-3 px-10 max-w-full"
 				>
 					{line.split(" ").map((word, idx) => (
 						<span

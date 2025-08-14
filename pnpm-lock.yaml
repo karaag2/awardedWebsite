@@ -7,6 +7,7 @@ settings:
 overrides:
   react-icons: link:../../AppData/Local/pnpm/global/5/node_modules/react-icons
   react: link:../../AppData/Local/pnpm/global/5/node_modules/gsap/react
+  clsx: link:../../AppData/Local/pnpm/global/5/node_modules/clsx
 
 importers:
 
@@ -24,6 +25,9 @@ importers:
       autoprefixer:
         specifier: ^10.4.21
         version: 10.4.21(postcss@8.5.6)
+      clsx:
+        specifier: link:../../AppData/Local/pnpm/global/5/node_modules/clsx
+        version: link:../../AppData/Local/pnpm/global/5/node_modules/clsx
       gsap:
         specifier: ^3.13.0
         version: 3.13.0

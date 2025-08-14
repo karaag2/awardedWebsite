@@ -20,7 +20,7 @@ const App = () => {
 	}
 
 	return (
-		<main className="relative border-hsla min-h-screen">
+		<main className="relative rounded-none w-screen min-h-screen overflow-x-hidden">
 			<NavBar />
 			<HeroTop loader={passassion} loaderrempver={stopLoader} />
 			<About />
