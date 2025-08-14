@@ -4,6 +4,8 @@ import Text from "./components/text";
 import About from "./components/About";
 import NavBar from "./components/NavBar";
 import Features from "./components/Features";
+import Story from "./components/Story";
+import Haha from "./components/Haha";
 const App = () => {
 	function passassion(isLoading) {
 		// if(isLoading){
@@ -20,11 +22,13 @@ const App = () => {
 	}
 
 	return (
-		<main className="relative rounded-none w-screen min-h-screen overflow-x-hidden">
+		<main className="relative w-screen min-h-screen overflow-x-hidden">
 			<NavBar />
 			<HeroTop loader={passassion} loaderrempver={stopLoader} />
 			<About />
 			<Features />
+			<Story />
+			<Haha />
 		</main>
 	);
 };
