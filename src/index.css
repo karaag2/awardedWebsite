@@ -2,6 +2,35 @@
 
 @import "tailwindcss";
 
+@keyframes hand-spin {
+  0% {
+    transform: rotate(0deg);
+    /* z-index: 20; */
+  }
+  50%{
+    background-color: #edff66;
+  }
+  100% {
+    transform: rotate(45deg) scale(2) rotate3d(0, 1, 1, 45deg);
+    background-color: black;
+    /* z-index: 0; */
+  }
+  
+}
+
+@keyframes hand-spinoza {
+  0% {
+    transform: rotate(45deg);
+    /* z-index: 10; */
+  }
+  100% {
+    transform: rotate(-45deg) scale(0.5);
+    background-color: #edff66;
+    /* z-index: 20; */
+  }
+  
+}
+
 @theme {
     --font-zentry: 'zentry', sans-serif;
     --font-general: 'general', sans-serif;
@@ -88,7 +117,12 @@
       clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
     }
 
-  
+  .spinner{
+    animation: hand-spin 1.5s ease  infinite ;
+  }
+    .spinnoza{
+    animation: hand-spinoza 2s ease  infinite ;
+  }
   
     .special-font, .animated-word {
       font-family: "Zentry";

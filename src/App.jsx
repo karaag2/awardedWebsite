@@ -29,6 +29,7 @@ const App = () => {
 			<Features />
 			<Story />
 			<Haha />
+			<div className="min-h-screen">{""}</div>
 		</main>
 	);
 };

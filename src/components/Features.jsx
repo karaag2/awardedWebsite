@@ -101,7 +101,7 @@ export const BentoCard = ({ src, title, description, isComingSoon }) => {
 };
 const Features = () => {
 	return (
-		<section className="bg-black pb-52">
+		<section className="bg-black pb-52" id="features">
 			<div className="mx-auto px-3 md:px-10 container">
 				<div className="px-5 py-32">
 					<p className="font-circular-web text-blue-50 text-lg">
