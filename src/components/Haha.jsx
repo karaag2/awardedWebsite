@@ -75,7 +75,6 @@ const Haha = () => {
 				start: "top center",
 				end: "bottom center",
 				// markers: true,
-
 				toggleActions: "play none none reverse",
 			},
 		});
@@ -90,23 +89,21 @@ const Haha = () => {
 				},
 				"<",
 			);
-		const newAge = gsap.timeline({
-			scrollTrigger: {
-				trigger: contRef.current,
-				start: "center center",
-				toggleActions: "play none none reverse",
-				end: "bottom bottom",
-				pin: "body",
-				markers: true,
-				// pinSpacing: true,
-				// snap: 1 / 3,
-				scrub: 1,
-			},
-		});
-		newAge.to("#dazn", {
-			translateX: "1000px",
-			borderColor: "black",
-		});
+		const newAge = gsap
+			.timeline({
+				scrollTrigger: {
+					trigger: contRef.current,
+					start: "center center",
+					toggleActions: "play none none reverse",
+					end: "+=800 center",
+					pin: true,
+					markers: true,
+					scrub: { smooth: 2 },
+				},
+			})
+			.to("#dazn", {
+				borderColor: "black",
+			});
 	});
 	return (
 		<div
@@ -140,6 +137,7 @@ const Haha = () => {
 							// ref={infoRef}
 						></div>
 					</div>
+
 					<div>
 						<h1>Shaping Zentry Collectively</h1>
 						<p>

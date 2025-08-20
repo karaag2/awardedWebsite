@@ -7,6 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const About = () => {
 	const comp = useRef();
+
 	useGSAP(() => {
 		const ctx = gsap.timeline({
 			scrollTrigger: {
