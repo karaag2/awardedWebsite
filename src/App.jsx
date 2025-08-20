@@ -6,6 +6,8 @@ import NavBar from "./components/NavBar";
 import Features from "./components/Features";
 import Story from "./components/Story";
 import Haha from "./components/Haha";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 const App = () => {
 	function passassion(isLoading) {
 		// if(isLoading){
@@ -29,7 +31,8 @@ const App = () => {
 			<Features />
 			<Story />
 			<Haha />
-			<div className="min-h-screen">{""}</div>
+			<Contact />
+			<Footer />
 		</main>
 	);
 };

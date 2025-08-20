@@ -264,14 +264,14 @@ const Haha = () => {
 					containerClass={"!bg-black text-white "}
 				/>
 			</div>
-			<div className="right-1/10 bottom-1/10 md:absolute self-center w-96 h-96">
+			<div className="hidden right-1/10 bottom-1/10 md:absolute relative self-center mx-auto w-96 h-96">
 				<div className="absolute bg-black w-96 h-96"></div>
 				<div className="absolute bg-[#edff66] w-96 h-96 scale-50 spinner">
 					{""}
 				</div>
 			</div>
 			<div
-				className="flex flex-col justify-between px-8 md:max-w-2xl"
+				className="flex flex-col justify-between px-8 md:max-w-2x"
 				ref={infoRef}
 			>
 				<div className="relative flex md:flex-row flex-col items-start gap-8 my-4 ml-6">
