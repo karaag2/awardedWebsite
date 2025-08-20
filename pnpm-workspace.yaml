@@ -1,0 +1,2 @@
+overrides:
+  serve: link:../../AppData/Local/pnpm/global/5/node_modules/serve

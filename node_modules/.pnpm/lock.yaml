@@ -1,0 +1,16 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+overrides:
+  serve: link:../../AppData/Local/pnpm/global/5/node_modules/serve
+
+importers:
+
+  .:
+    dependencies:
+      serve:
+        specifier: link:../../AppData/Local/pnpm/global/5/node_modules/serve
+        version: link:../../AppData/Local/pnpm/global/5/node_modules/serve
