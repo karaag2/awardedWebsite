@@ -105,7 +105,7 @@ const FloatingImage = () => {
 
 				<div className="flex justify-center md:justify-end md:me-44 -mt-80 md:-mt-64 w-full">
 					<div className="flex flex-col items-center md:items-start w-fit h-full">
-						<p className="mt-3 max-w-sm font-circular-web text-violet-50 text-center md:text-start">
+						<p className="mt-3 max-w-sm font-circular-web text-violet-50 text-center md:text-start dende">
 							Where realms converge, lies Zentry and the boundless pillar.
 							Discover its secrets and shape your fate amidst infinite
 							opportunities.

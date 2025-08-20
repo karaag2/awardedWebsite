@@ -7,6 +7,7 @@ import React, { useRef, useState, useEffect } from "react";
 gsap.registerPlugin(ScrollTrigger);
 
 import Button from "./button";
+import VideoPreview from "./videoPREVIEW";
 
 const HeroTop = ({ loader, loaderrempver }) => {
 	const [currentIndex, setCurrentIndex] = useState(1);
@@ -127,20 +128,22 @@ const HeroTop = ({ loader, loaderrempver }) => {
 			>
 				<div>
 					<div className="z-50 absolute absolute-center rounded-lg size-64 overflow-hidden text-amber-400 cursor-pointer mask-clip-path">
-						<div
-							onClick={handleMiniClick}
-							className="opacity-0 hover:opacity-100 scale-50 hover:scale-100 origin-center transition-all duration-500 ease-in"
-						>
-							<video
-								loop
-								ref={nextVidRef}
-								src={getVideoSource((currentIndex % totalVideoRef) + 1)}
-								muted
-								id="current-video"
-								className="size-64 object-center object-cover scale-150 origin-center"
-								onLoadedData={handleVideoLoad}
-							/>
-						</div>
+						<VideoPreview>
+							<div
+								onClick={handleMiniClick}
+								className="opacity-0 hover:opacity-100 scale-50 hover:scale-100 origin-center transition-all duration-500 ease-in"
+							>
+								<video
+									loop
+									ref={nextVidRef}
+									src={getVideoSource((currentIndex % totalVideoRef) + 1)}
+									muted
+									id="current-video"
+									className="size-64 object-center object-cover scale-150 origin-center"
+									onLoadedData={handleVideoLoad}
+								/>
+							</div>
+						</VideoPreview>
 					</div>
 					<video
 						ref={nextVidRef}

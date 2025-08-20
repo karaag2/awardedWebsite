@@ -88,7 +88,11 @@ const Haha = () => {
 					backgroundColor: "rgb(237, 255, 102)",
 				},
 				"<",
-			);
+			)
+			.to(".dende", {
+				color: "black",
+				fontWeight: "bold",
+			});
 		const newAge = gsap
 			.timeline({
 				scrollTrigger: {
@@ -97,21 +101,36 @@ const Haha = () => {
 					toggleActions: "play none none reverse",
 					end: "+=3500 center",
 					pin: true,
-					markers: true,
+					pinSpacing: true,
 					scrub: { smooth: 2 },
 				},
 			})
-			.set("#dazn", {
+			.to("#dazn", {
 				height: "120px",
 				display: "block",
 			})
-			.set("#malo p", {
-				display: "block",
-			})
-			.set("#dazna", {
-				display: "block",
-			})
-
+			.to(
+				"#malo p",
+				{
+					display: "block",
+				},
+				"<",
+			)
+			.to(
+				"#dazna",
+				{
+					display: "block",
+				},
+				"<",
+			)
+			.to(
+				"#malo h1",
+				{
+					fontSize: "30px",
+					opacity: "1",
+				},
+				"<",
+			)
 			.to("#dazna", {
 				height: "120px",
 			})
@@ -119,7 +138,7 @@ const Haha = () => {
 				display: "none",
 				height: 0,
 			})
-			.set(
+			.to(
 				"#dazn",
 				{
 					height: 0,
@@ -127,29 +146,40 @@ const Haha = () => {
 				},
 				"<",
 			)
-			.set("#malo h1", { opacity: "0.4", fontSize: "large" })
-			.set(
+			.to(
 				"#malo p",
 				{
+					height: 0,
 					display: "none",
 				},
 				"<",
 			)
-
-			.set(
-				"#dazn1",
+			.to(
+				"#malo h1",
 				{
-					height: "120px",
+					fontSize: "20px",
+					opacity: "0.4",
 				},
 				"<",
 			)
-			.set("#malo1 p", {
+			.to(
+				"#malo1 h1",
+				{
+					fontSize: "30px",
+					opacity: "1",
+				},
+				"<",
+			)
+			.to("#dazn1", {
+				height: "120px",
+			})
+			.to("#malo1 p", {
 				display: "block",
 			})
 			.to("#dazna1", {
 				height: "120px",
 			})
-			.set("#dazn1", {
+			.to("#dazn1", {
 				display: "none",
 				height: 0,
 			})
@@ -161,26 +191,39 @@ const Haha = () => {
 				},
 				"<",
 			)
-			.set("#malo1 h1", { opacity: "0.4", fontSize: "large" })
 
-			.set(
+			.to(
 				"#malo1 p",
 				{
+					height: 0,
+
 					display: "none",
 				},
 				"<",
 			)
 
-			.set(
-				"#dazn2",
+			.to("#dazn2", {
+				height: "120px",
+			})
+			.to("#malo2 p", {
+				display: "block",
+			})
+			.to(
+				"#malo1 h1",
 				{
-					height: "120px",
+					fontSize: "20px",
+					opacity: "0.4",
 				},
 				"<",
 			)
-			.set("#malo2 p", {
-				display: "block",
-			})
+			.to(
+				"#malo2 h1",
+				{
+					fontSize: "30px",
+					opacity: "1",
+				},
+				"<",
+			)
 			.to("#dazna2", {
 				height: "120px",
 			})
@@ -189,12 +232,22 @@ const Haha = () => {
 				display: "none",
 			})
 			.set("#malo2 p", {
+				height: 0,
+
 				display: "none",
 			})
 			.set("#dazna2", {
 				height: 0,
 				display: "none",
-			});
+			})
+			.set(
+				"#malo2 h1",
+				{
+					fontSize: "20px",
+					opacity: "0.4",
+				},
+				"<",
+			);
 
 		// .to("#");
 	});
@@ -221,8 +274,8 @@ const Haha = () => {
 				className="flex flex-col justify-between px-8 md:max-w-2xl"
 				ref={infoRef}
 			>
-				<div className="relative flex md:flex-row flex-col items-start gap-18 my-4 ml-6">
-					<div className="flex flex-col items-center -translate-x-5">
+				<div className="relative flex md:flex-row flex-col items-start gap-8 my-4 ml-6">
+					<div className="flex flex-col justify- items-center -translate-x-5 translate-y-1">
 						<p>01</p>
 						<div
 							id="dazn"
@@ -252,10 +305,10 @@ const Haha = () => {
 					</div>
 				</div>
 				<div
-					className="flex md:flex-row flex-col items-start gap-18 my-4 ml-6"
+					className="flex md:flex-row flex-col items-start gap-8 my-4 ml-6"
 					id="sli1"
 				>
-					<div className="flex flex-col items-center -translate-x-5">
+					<div className="flex flex-col items-center -translate-x-5 translate-y-1">
 						<p>02</p>
 						<div id="dazn1" className="border-2 border-gray-300 h-0">
 							{""}
@@ -265,7 +318,7 @@ const Haha = () => {
 						</span>
 					</div>
 					<div id="malo1">
-						<h1 className="font-circular-web font-semibold text-3xl">
+						<h1 className="opacity-40 font-circular-web font-semibold text-xl">
 							Unlocking Economic Opportunity
 						</h1>
 						<p className="hidden max-w-xs">
@@ -276,10 +329,10 @@ const Haha = () => {
 					</div>
 				</div>
 				<div
-					className="flex md:flex-row flex-col items-start gap-18 my-4 ml-6"
+					className="flex md:flex-row flex-col items-start gap-8 my-4 ml-6"
 					id="sli2"
 				>
-					<div className="flex flex-col items-center -translate-x-5">
+					<div className="flex flex-col items-center -translate-x-5 translate-y-1">
 						<p>03</p>
 						<div
 							id="dazn2"
@@ -294,7 +347,7 @@ const Haha = () => {
 						</span>
 					</div>
 					<div className="text-left" id="malo2">
-						<h1 className="font-circular-web font-semibold text-3xl">
+						<h1 className="opacity-40 font-circular-web font-semibold text-xl">
 							Sharing Value Accrued
 						</h1>
 						<p className="hidden max-w-xs">
