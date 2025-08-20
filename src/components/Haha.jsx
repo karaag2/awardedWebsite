@@ -95,15 +95,108 @@ const Haha = () => {
 					trigger: contRef.current,
 					start: "center center",
 					toggleActions: "play none none reverse",
-					end: "+=800 center",
+					end: "+=3500 center",
 					pin: true,
 					markers: true,
 					scrub: { smooth: 2 },
 				},
 			})
-			.to("#dazn", {
-				borderColor: "black",
+			.set("#dazn", {
+				height: "120px",
+				display: "block",
+			})
+			.set("#malo p", {
+				display: "block",
+			})
+			.set("#dazna", {
+				display: "block",
+			})
+
+			.to("#dazna", {
+				height: "120px",
+			})
+			.set("#dazna", {
+				display: "none",
+				height: 0,
+			})
+			.set(
+				"#dazn",
+				{
+					height: 0,
+					display: "none",
+				},
+				"<",
+			)
+			.set("#malo h1", { opacity: "0.4", fontSize: "large" })
+			.set(
+				"#malo p",
+				{
+					display: "none",
+				},
+				"<",
+			)
+
+			.set(
+				"#dazn1",
+				{
+					height: "120px",
+				},
+				"<",
+			)
+			.set("#malo1 p", {
+				display: "block",
+			})
+			.to("#dazna1", {
+				height: "120px",
+			})
+			.set("#dazn1", {
+				display: "none",
+				height: 0,
+			})
+			.set(
+				"#dazna1",
+				{
+					height: 0,
+					display: "none",
+				},
+				"<",
+			)
+			.set("#malo1 h1", { opacity: "0.4", fontSize: "large" })
+
+			.set(
+				"#malo1 p",
+				{
+					display: "none",
+				},
+				"<",
+			)
+
+			.set(
+				"#dazn2",
+				{
+					height: "120px",
+				},
+				"<",
+			)
+			.set("#malo2 p", {
+				display: "block",
+			})
+			.to("#dazna2", {
+				height: "120px",
+			})
+			.set("#dazn2", {
+				height: 0,
+				display: "none",
+			})
+			.set("#malo2 p", {
+				display: "none",
+			})
+			.set("#dazna2", {
+				height: 0,
+				display: "none",
 			});
+
+		// .to("#");
 	});
 	return (
 		<div
@@ -118,54 +211,97 @@ const Haha = () => {
 					containerClass={"!bg-black text-white "}
 				/>
 			</div>
-			<div className="right-1/10 bottom-1/10 md:absolute self-center w-96 h-96 animate-">
+			<div className="right-1/10 bottom-1/10 md:absolute self-center w-96 h-96">
 				<div className="absolute bg-black w-96 h-96"></div>
 				<div className="absolute bg-[#edff66] w-96 h-96 scale-50 spinner">
 					{""}
 				</div>
 			</div>
 			<div
-				className="flex flex-col justify-between px-8 md:max-w-xl"
+				className="flex flex-col justify-between px-8 md:max-w-2xl"
 				ref={infoRef}
 			>
-				<div className="flex md:flex-row flex-col justify-between items-start gap-12">
-					<div className="relative flex flex-col items-center -translate-x-5">
+				<div className="relative flex md:flex-row flex-col items-start gap-18 my-4 ml-6">
+					<div className="flex flex-col items-center -translate-x-5">
 						<p>01</p>
 						<div
 							id="dazn"
-							className="mt-7 border-2 border-gray-300 w-16 rotate-90"
+							className="hidden border-2 border-gray-300 h-0"
+
 							// ref={infoRef}
-						></div>
+						>
+							{""}
+						</div>
+						<span
+							id="dazna"
+							className="hidden top-6 absolute border-l-3 w-0 h-0"
+						>
+							{" "}
+						</span>
 					</div>
 
-					<div>
-						<h1>Shaping Zentry Collectively</h1>
-						<p>
+					<div id="malo" className="flex flex-col gap-2">
+						<h1 className="opacity-40 font-circular-web font-semibold text-xl">
+							Shaping Zentry Collectively
+						</h1>
+						<p className="hidden max-w-xs">
 							Participate in governance, influence key decisions in the
 							ever-growing Zentry Universe that is limited only by people's
 							imaginations
 						</p>
 					</div>
 				</div>
-				<div className="flex md:flex-row flex-col justify-between items-start gap-12">
-					<div className="relative flex flex-col items-center">
-						<div className="mt-7 border-2 w-0 rotate-90" hidden></div>
-
+				<div
+					className="flex md:flex-row flex-col items-start gap-18 my-4 ml-6"
+					id="sli1"
+				>
+					<div className="flex flex-col items-center -translate-x-5">
 						<p>02</p>
+						<div id="dazn1" className="border-2 border-gray-300 h-0">
+							{""}
+						</div>
+						<span id="dazna1" className="top-6 absolute border-l-3 w-0 h-0">
+							{""}
+						</span>
+					</div>
+					<div id="malo1">
+						<h1 className="font-circular-web font-semibold text-3xl">
+							Unlocking Economic Opportunity
+						</h1>
+						<p className="hidden max-w-xs">
+							Participate in governance, influence key decisions in the
+							ever-growing Zentry Universe that is limited only by people's
+							imaginations
+						</p>
 					</div>
 				</div>
-				<div className="flex md:flex-row flex-col justify-between items-start gap-12">
-					<div className="relative flex flex-col items-center">
-						<div className="mt-7 border-2 w-16 rotate-90" hidden></div>
-
+				<div
+					className="flex md:flex-row flex-col items-start gap-18 my-4 ml-6"
+					id="sli2"
+				>
+					<div className="flex flex-col items-center -translate-x-5">
 						<p>03</p>
-					</div>
-				</div>
-				<div className="flex md:flex-row flex-col justify-between items-start gap-12">
-					<div className="relative flex flex-col items-center">
-						<div className="mt-7 border-2 w-16 rotate-90" hidden></div>
+						<div
+							id="dazn2"
+							className="self-center border-2 border-gray-300 h-0"
 
-						<p>04</p>
+							// ref={infoRef}
+						>
+							{""}
+						</div>
+						<span id="dazna2" className="top-6 absolute border-l-3 w-0 h-0">
+							{""}
+						</span>
+					</div>
+					<div className="text-left" id="malo2">
+						<h1 className="font-circular-web font-semibold text-3xl">
+							Sharing Value Accrued
+						</h1>
+						<p className="hidden max-w-xs">
+							Participate in governance, influence key decisions in the
+							ever-growing Zentry Universe that is limited only by people's
+							imaginations
+						</p>
 					</div>
 				</div>
 			</div>

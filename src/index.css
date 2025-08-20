@@ -13,6 +13,7 @@
   100% {
     transform: rotate(45deg) scale(2) rotate3d(0, 1, 1, 45deg);
     background-color: black;
+/* font-size: ; */
     /* z-index: 0; */
   }
   
