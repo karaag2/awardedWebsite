@@ -43,7 +43,7 @@ const SPAnimateTitle = ({ title, containerClass }) => {
 		<div
 			ref={containerRef}
 			className={clsx(
-				"flex flex-col gap-1 !sm:px-10 font-general lg:text-[10rem] text-8xl leading-[.8]",
+				"flex flex-col gap-1 !sm:px-10 font-general lg:text-[10rem] text-5xl md:text-8xl leading-[.8]",
 				containerClass,
 			)}
 		>
@@ -67,6 +67,11 @@ const SPAnimateTitle = ({ title, containerClass }) => {
 const Haha = () => {
 	const contRef = useRef(null);
 	const infoRef = useRef(null);
+	const viewportWidth = document.documentElement.clientWidth;
+
+	const fontSize = viewportWidth <= 640 ? "16px" : "20px";
+	const fontSizeXl = viewportWidth <= 640 ? "20px" : "30px";
+	const barHeight = viewportWidth <= 640 ? "70px" : "120px";
 
 	useGSAP(() => {
 		const timeline = gsap.timeline({
@@ -93,6 +98,7 @@ const Haha = () => {
 				color: "black",
 				fontWeight: "bold",
 			});
+
 		const newAge = gsap
 			.timeline({
 				scrollTrigger: {
@@ -106,7 +112,7 @@ const Haha = () => {
 				},
 			})
 			.to("#dazn", {
-				height: "120px",
+				height: barHeight,
 				display: "block",
 			})
 			.to(
@@ -126,13 +132,13 @@ const Haha = () => {
 			.to(
 				"#malo h1",
 				{
-					fontSize: "30px",
+					fontSize: fontSizeXl,
 					opacity: "1",
 				},
 				"<",
 			)
 			.to("#dazna", {
-				height: "120px",
+				height: barHeight,
 			})
 			.set("#dazna", {
 				display: "none",
@@ -157,7 +163,7 @@ const Haha = () => {
 			.to(
 				"#malo h1",
 				{
-					fontSize: "20px",
+					fontSize: fontSize,
 					opacity: "0.4",
 				},
 				"<",
@@ -165,19 +171,19 @@ const Haha = () => {
 			.to(
 				"#malo1 h1",
 				{
-					fontSize: "30px",
+					fontSize: fontSizeXl,
 					opacity: "1",
 				},
 				"<",
 			)
 			.to("#dazn1", {
-				height: "120px",
+				height: barHeight,
 			})
 			.to("#malo1 p", {
 				display: "block",
 			})
 			.to("#dazna1", {
-				height: "120px",
+				height: barHeight,
 			})
 			.to("#dazn1", {
 				display: "none",
@@ -203,7 +209,7 @@ const Haha = () => {
 			)
 
 			.to("#dazn2", {
-				height: "120px",
+				height: barHeight,
 			})
 			.to("#malo2 p", {
 				display: "block",
@@ -211,7 +217,7 @@ const Haha = () => {
 			.to(
 				"#malo1 h1",
 				{
-					fontSize: "20px",
+					fontSize: fontSize,
 					opacity: "0.4",
 				},
 				"<",
@@ -219,13 +225,13 @@ const Haha = () => {
 			.to(
 				"#malo2 h1",
 				{
-					fontSize: "30px",
+					fontSize: fontSizeXl,
 					opacity: "1",
 				},
 				"<",
 			)
 			.to("#dazna2", {
-				height: "120px",
+				height: barHeight,
 			})
 			.set("#dazn2", {
 				height: 0,
@@ -253,10 +259,10 @@ const Haha = () => {
 	});
 	return (
 		<div
-			className="relative flex flex-col justify-between w-screen min-h-screen"
+			className="relative flex flex-col justify-between md:my-64 mt-8 mb-82 w-screen min-h-screen"
 			ref={contRef}
 		>
-			<div className="flex flex-col justify-center items-start space-y-2 md:mx-w-1/2 p-16 w-fit">
+			<div className="flex flex-col justify-center items-start space-y-2 px-16 w-fit md:max-w-1/2">
 				<SPAnimateTitle title={"the universe <br /> powered by ZENT"} />
 				<Button
 					id={"paint"}
@@ -264,18 +270,18 @@ const Haha = () => {
 					containerClass={"!bg-black text-white "}
 				/>
 			</div>
-			<div className="hidden right-1/10 bottom-1/10 md:absolute relative self-center mx-auto w-96 h-96">
+			<div className="right-1/10 bottom-1/10 md:absolute self-center mx-auto w-96 h-96 scale-50 md:scale-100 -translate-y-12">
 				<div className="absolute bg-black w-96 h-96"></div>
 				<div className="absolute bg-[#edff66] w-96 h-96 scale-50 spinner">
 					{""}
 				</div>
 			</div>
 			<div
-				className="flex flex-col justify-between px-8 md:max-w-2x"
+				className="flex flex-col justify-between px-8 md:max-w-2xl -translate-y-12"
 				ref={infoRef}
 			>
-				<div className="relative flex md:flex-row flex-col items-start gap-8 my-4 ml-6">
-					<div className="flex flex-col justify- items-center -translate-x-5 translate-y-1">
+				<div className="relative flex justify-start items-start gap-8 my-4 ml-6">
+					<div className="flex flex-col items-center -translate-x-5 translate-y-1">
 						<p>01</p>
 						<div
 							id="dazn"
@@ -294,20 +300,17 @@ const Haha = () => {
 					</div>
 
 					<div id="malo" className="flex flex-col gap-2">
-						<h1 className="opacity-40 font-circular-web font-semibold text-xl">
+						<h1 className="opacity-40 font-circular-web font-semibold sm:text-xl">
 							Shaping Zentry Collectively
 						</h1>
-						<p className="hidden max-w-xs">
+						<p className="hidden max-w-xs text-xs sm:text-lg">
 							Participate in governance, influence key decisions in the
 							ever-growing Zentry Universe that is limited only by people's
 							imaginations
 						</p>
 					</div>
 				</div>
-				<div
-					className="flex md:flex-row flex-col items-start gap-8 my-4 ml-6"
-					id="sli1"
-				>
+				<div className="flex items-start gap-8 my-4 ml-6" id="sli1">
 					<div className="flex flex-col items-center -translate-x-5 translate-y-1">
 						<p>02</p>
 						<div id="dazn1" className="border-2 border-gray-300 h-0">
@@ -318,20 +321,17 @@ const Haha = () => {
 						</span>
 					</div>
 					<div id="malo1">
-						<h1 className="opacity-40 font-circular-web font-semibold text-xl">
+						<h1 className="opacity-40 font-circular-web font-semibold sm:text-xl">
 							Unlocking Economic Opportunity
 						</h1>
-						<p className="hidden max-w-xs">
+						<p className="hidden max-w-xs text-xs sm:text-lg">
 							Participate in governance, influence key decisions in the
 							ever-growing Zentry Universe that is limited only by people's
 							imaginations
 						</p>
 					</div>
 				</div>
-				<div
-					className="flex md:flex-row flex-col items-start gap-8 my-4 ml-6"
-					id="sli2"
-				>
+				<div className="flex items-start gap-8 my-4 ml-6" id="sli2">
 					<div className="flex flex-col items-center -translate-x-5 translate-y-1">
 						<p>03</p>
 						<div
@@ -347,10 +347,10 @@ const Haha = () => {
 						</span>
 					</div>
 					<div className="text-left" id="malo2">
-						<h1 className="opacity-40 font-circular-web font-semibold text-xl">
+						<h1 className="opacity-40 font-circular-web font-semibold sm:text-xl">
 							Sharing Value Accrued
 						</h1>
-						<p className="hidden max-w-xs">
+						<p className="hidden max-w-xs text-xs sm:text-lg">
 							Participate in governance, influence key decisions in the
 							ever-growing Zentry Universe that is limited only by people's
 							imaginations
